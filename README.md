@@ -6,16 +6,29 @@ The tool uses fuzzy matching, alias mapping, and intelligent column detection to
 
 ## Usage
 
+Install dependencies with `uv`:
 
 ```bash
-python normalize.py input.csv
-python normalize.py data/survey_responses.csv
+uv sync
+```
+
+Normalize a CSV:
+
+```bash
+uv run python normalize.py input.csv
+uv run python normalize.py data/survey_responses.csv
 ```
 
 **Output**: Creates `input_out.csv` with:
 - Normalized country names
 - Added region columns (e.g., `Country_region`)
 - Same structure as original file
+
+For example:
+
+```bash
+uv run python normalize.py "C:\Users\alexey\Downloads\Registrations-Processed.csv"
+```
 
 
 ## Configuration Files

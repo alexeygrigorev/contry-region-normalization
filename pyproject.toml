@@ -1,0 +1,7 @@
+[project]
+name = "country-region-normalization"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=3.0.3",
+]

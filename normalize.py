@@ -13,6 +13,7 @@ Usage:
 
 import argparse
 import re
+import sys
 import unicodedata
 import difflib
 from collections import Counter
@@ -168,6 +169,10 @@ def process_csv(input_path):
 
 def main():
     """Main CLI function."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(
         description="Normalize country names in CSV files",
         formatter_class=argparse.RawDescriptionHelpFormatter,
